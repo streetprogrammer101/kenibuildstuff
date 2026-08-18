@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "KeniBuildStuff Mail",
+    "slug": "kenibuildstuff-mail",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/kbs-logo.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#06182d"
+    },
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.kenibuildstuff.mail",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-notifications",
+      "expo-sqlite",
+      "expo-sharing",
+      "expo-calendar"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "7f0bd32c-a467-45c2-95d2-796155f49789"
+      }
+    },
+    "owner": "kenoch101"
+  }
+}

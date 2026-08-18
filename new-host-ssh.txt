@@ -1,0 +1,49 @@
+Server IP: 198.54.115.239
+Username: kenixrwb
+SSH port: 21098
+Old passcode: BTvaIXVFG6TWD+be
+Verified password: _0ws-G]^TbxWka(k
+Key file: C:\Users\user\Downloads\id_rsa.ppk
+Saved: 2026-07-17
+Verified login: 2026-07-17
+Remote hostname: server227.web-hosting.com
+Working SSH auth: key-based via C:\Users\user\Downloads\id_rsa.ppk
+Working key passphrase: BTvaIXVFG6TWD+be
+SSH password auth with "_0ws-G]^TbxWka(k": failed
+OpenSSH key C:\Users\user\kenibuildstuff\id_rsa_newhost: rejected by server
+Working command: plink.exe -ssh -P 21098 -i "C:\Users\user\Downloads\id_rsa.ppk" kenixrwb@198.54.115.239
+
+Docroots:
+- main site: /home/kenixrwb/public_html
+- mail: /home/kenixrwb/mail.kenibuildstuff.com
+- admin: /home/kenixrwb/admin.kenibuildstuff.com
+- client: /home/kenixrwb/client.kenibuildstuff.com
+- store: /home/kenixrwb/store.kenibuildstuff.com
+
+Mail app:
+- live file: /home/kenixrwb/mail.kenibuildstuff.com/index.php
+- live assets: /home/kenixrwb/mail.kenibuildstuff.com/assets/kbs
+- hardening: /home/kenixrwb/mail.kenibuildstuff.com/.htaccess
+- public_html reset to main site loader: /home/kenixrwb/public_html/index.php
+
+SSL status on 2026-07-17:
+- mail.kenibuildstuff.com: valid
+- admin.kenibuildstuff.com: valid
+- client.kenibuildstuff.com: valid
+- store.kenibuildstuff.com: valid
+
+acme.sh paths:
+- binary: /home/kenixrwb/.acme.sh/acme.sh
+- renew script: /home/kenixrwb/renew-kbs-certs.sh
+
+Renew commands:
+- run acme cron now: /home/kenixrwb/.acme.sh/acme.sh --cron --home /home/kenixrwb/.acme.sh
+- redeploy mail cert: /home/kenixrwb/.acme.sh/acme.sh --deploy -d mail.kenibuildstuff.com --deploy-hook cpanel_uapi
+- redeploy admin cert: /home/kenixrwb/.acme.sh/acme.sh --deploy -d admin.kenibuildstuff.com --deploy-hook cpanel_uapi
+- redeploy client cert: /home/kenixrwb/.acme.sh/acme.sh --deploy -d client.kenibuildstuff.com --deploy-hook cpanel_uapi
+- redeploy store cert: /home/kenixrwb/.acme.sh/acme.sh --deploy -d store.kenibuildstuff.com --deploy-hook cpanel_uapi
+- issue store cert again if ever needed: /home/kenixrwb/.acme.sh/acme.sh --issue -d store.kenibuildstuff.com -w /home/kenixrwb/store.kenibuildstuff.com --keylength 2048
+
+Crons on server:
+- 3 0,6,12,18 * * * "/home/kenixrwb/.acme.sh"/acme.sh --cron --home "/home/kenixrwb/.acme.sh" > /dev/null
+- 17 3 * * * /home/kenixrwb/renew-kbs-certs.sh >/home/kenixrwb/logs/renew-kbs-certs.log 2>&1

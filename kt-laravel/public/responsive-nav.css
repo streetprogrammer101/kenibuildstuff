@@ -1,0 +1,8 @@
+@media(max-width:780px){
+  .sidebar{position:fixed;left:0;right:0;bottom:0;z-index:40;width:100%;height:68px;padding:5px 8px;display:block;border:1px solid #17263a;background:#090e17ee;backdrop-filter:blur(14px)}
+  .sidebar .brand,.sidebar-bottom{display:none}
+  .sidebar .nav-list{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;width:100%;height:100%}
+  .nav-item{min-width:0;white-space:normal;padding:5px 2px;text-align:center;font-size:10px;line-height:1.1}
+  .nav-item span{display:block;width:auto;margin-bottom:3px;font-size:17px}
+  .main-content{padding-bottom:92px}
+}

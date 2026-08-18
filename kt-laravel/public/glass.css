@@ -1,0 +1,37 @@
+:root {
+  --glass-bg: #07101f;
+  --glass-panel: rgba(16, 30, 55, .56);
+  --glass-panel-strong: rgba(21, 43, 76, .72);
+  --glass-line: rgba(146, 211, 255, .2);
+  --glass-text: #f4f8ff;
+  --glass-muted: #9bb0ca;
+  --glass-cyan: #54e7ff;
+  --glass-blue: #5ba7ff;
+}
+
+html, body { background: var(--glass-bg) !important; }
+body { color: var(--glass-text) !important; }
+body::before {
+  background: radial-gradient(circle at 12% 8%, rgba(52, 162, 255, .24), transparent 30rem), radial-gradient(circle at 86% 15%, rgba(72, 235, 255, .13), transparent 26rem);
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: fixed;
+  z-index: -1;
+}
+.dashboard, .auth-card, .modal, .admin-shell, .admin-login, .admin-dashboard, .brain-card, .side-panel, .workspace-card, .path-card, .project-card, .stat-card, .review-card, .tool-section, .shared-card {
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  background: linear-gradient(145deg, rgba(28, 55, 91, .68), rgba(7, 18, 36, .54)) !important;
+  border: 1px solid var(--glass-line) !important;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .28), inset 0 1px rgba(255, 255, 255, .08);
+}
+.topbar, .sidebar, .auth-gate-card, .modal-backdrop, .admin-brand { background: rgba(7, 16, 31, .82) !important; }
+.primary-btn, .tiny-btn:hover { background: linear-gradient(110deg, var(--glass-blue), var(--glass-cyan)) !important; color: #041326 !important; }
+.muted-text, .workspace-intro, .auth-intro { color: var(--glass-muted) !important; }
+.nav-item.active, .nav-item:hover, .tools-tab.active { background: rgba(84, 231, 255, .12) !important; border-color: rgba(84, 231, 255, .32) !important; }
+.node-core { filter: drop-shadow(0 0 18px rgba(84, 231, 255, .72)); }
+@media (prefers-reduced-motion: no-preference) {
+  .brain-card, .stat-card, .path-card, .project-card { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+  .stat-card:hover, .path-card:hover, .project-card:hover { border-color: rgba(84, 231, 255, .5) !important; box-shadow: 0 28px 90px rgba(0, 0, 0, .38), 0 0 28px rgba(84, 231, 255, .12); transform: translateY(-4px); }
+}

@@ -1,0 +1,1 @@
+.interactive-quiz{width:min(510px,100%)}.interactive-quiz #quizAnswer{display:block;width:100%;margin:14px 0;padding:12px;border:1px solid #2a3b54;border-radius:8px;background:#0a1320;color:var(--text);font:13px 'DM Sans';resize:vertical;outline:none}.interactive-quiz #quizAnswer:focus{border-color:var(--cyan)}

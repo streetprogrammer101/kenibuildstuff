@@ -1,0 +1,1 @@
+.milestone-modal{width:min(480px,100%)}.milestone-row{display:flex;align-items:center;gap:12px;padding:15px 4px;border-bottom:1px solid #223047;color:#d3deeb;font-size:13px;cursor:pointer}.milestone-row input{accent-color:var(--cyan);width:16px;height:16px}.milestone-row:has(input:checked){color:var(--green);text-decoration:line-through;text-decoration-color:#63d6a766}

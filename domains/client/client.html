@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06182d">
+  <title>Client Workspace | KeniBuildStuff</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/portal.css?v=20260720-2">
+  <link rel="stylesheet" href="/client.css?v=20260720-3">
+</head>
+<body class="client-body">
+  <div class="client-shell client-locked" id="clientApp">
+    <aside class="client-sidebar">
+      <a class="client-brand" href="https://kenibuildstuff.com/"><img src="/assets/kbs-logo.png" alt="KeniBuildStuff logo"><span>KeniBuildStuff</span></a>
+      <div class="client-workspace"><span class="workspace-pulse"></span><div><small>CLIENT WORKSPACE</small><strong>Northstar team</strong></div></div>
+      <nav class="client-nav" aria-label="Client workspace"><a class="active" href="#overview"><span>01</span>Overview</a><a href="#projects"><span>02</span>Projects</a><a href="#files"><span>03</span>Files</a><a href="#activity"><span>04</span>Activity</a><a href="#billing"><span>05</span>Billing</a></nav>
+      <div class="client-sidebar-bottom"><a href="mailto:hello@kenibuildstuff.com">Need support <span>&#8599;</span></a><a href="https://kenibuildstuff.com/">Back to KeniBuildStuff</a></div>
+    </aside>
+
+    <main class="client-main" id="overview">
+      <header class="client-topbar"><div class="client-mobile-brand"><img src="/assets/kbs-logo.png" alt=""><span>Client workspace</span></div><div class="client-top-actions"><span class="connection-status"><i></i> All systems synced</span><button class="client-icon-button" aria-label="Notifications">&#9673;<b>2</b></button><div class="client-avatar">N</div></div></header>
+      <div class="client-content">
+        <section class="client-hero"><div><p class="client-kicker">Client workspace</p><h1>Good afternoon,<br><span data-client-name>your team.</span></h1><p class="client-lede">Your workspace is up to date. One review is ready for your attention.</p></div><button class="client-primary" id="requestProject">+ Request a project</button></section>
+
+        <section class="client-stats" aria-label="Workspace summary"><div class="client-stat"><small>Active projects</small><strong>0</strong><span class="stat-blue">No active project</span></div><div class="client-stat"><small>Overall progress</small><strong>0%</strong><span class="stat-cyan">Waiting for project</span></div><div class="client-stat"><small>Needs attention</small><strong>0</strong><span class="stat-orange">Nothing pending</span></div><div class="client-stat"><small>Shared files</small><strong>0</strong><span class="stat-blue">No files shared</span></div></section>
+
+        <section class="client-grid" id="projects">
+          <article class="client-panel client-project-panel"><div class="panel-heading"><div><small>ACTIVE PROJECT</small><h2>Northstar launch</h2></div><span class="client-badge">On track</span></div><p class="panel-copy">Website and client workspace</p><div class="project-progress-head"><span>Build progress</span><b>72%</b></div><div class="project-progress"><i></i></div><div class="milestone-line"><div class="milestone done"><span>&#10003;</span><small>Discovery</small></div><div class="milestone done"><span>&#10003;</span><small>Design</small></div><div class="milestone current"><span>03</span><small>Client review</small></div><div class="milestone"><span>04</span><small>Launch</small></div></div><div class="project-footer"><span>Next milestone: <b>Client review</b></span><span>Due 24 Jul</span></div></article>
+          <article class="client-panel attention-panel"><div class="panel-heading"><div><small>YOUR ATTENTION</small><h2>Review queue</h2></div><span class="attention-count">02</span></div><div class="attention-item"><span class="attention-icon blue">&#9998;</span><div><strong>Homepage direction</strong><small>Design approval requested</small></div><button>Review</button></div><div class="attention-item"><span class="attention-icon orange">&#8599;</span><div><strong>Project estimate</strong><small>Proposal ready to view</small></div><button>Open</button></div></article>
+        </section>
+
+        <section class="client-grid client-grid-lower" id="activity">
+          <article class="client-panel"><div class="panel-heading"><div><small>RECENT ACTIVITY</small><h2>Project pulse</h2></div><a class="panel-link" href="#activity">View all</a></div><div class="activity-item"><span class="activity-node blue-node"></span><div><strong>Requirements approved</strong><small>KeniBuildStuff team &middot; Today, 09:42</small></div><span class="activity-tag">Update</span></div><div class="activity-item"><span class="activity-node cyan-node"></span><div><strong>New design uploaded</strong><small>Northstar homepage &middot; Yesterday</small></div><span class="activity-tag">File</span></div><div class="activity-item"><span class="activity-node orange-node"></span><div><strong>Milestone payment received</strong><small>Invoice #KB-1042 &middot; 18 Jul 2026</small></div><span class="activity-tag">Billing</span></div></article>
+          <article class="client-panel" id="files"><div class="panel-heading"><div><small>SHARED FILES</small><h2>Latest documents</h2></div><a class="panel-link" href="#files">Open files</a></div><div class="file-item"><span class="file-type blue-file">PDF</span><div><strong>Northstar proposal</strong><small>2.4 MB &middot; 20 Jul 2026</small></div><button aria-label="Download Northstar proposal">&#8595;</button></div><div class="file-item"><span class="file-type cyan-file">FIG</span><div><strong>Homepage direction</strong><small>18.8 MB &middot; 19 Jul 2026</small></div><button aria-label="Download Homepage direction">&#8595;</button></div><div class="file-item"><span class="file-type orange-file">DOC</span><div><strong>Project requirements</strong><small>640 KB &middot; 18 Jul 2026</small></div><button aria-label="Download Project requirements">&#8595;</button></div></article>
+        </section>
+
+        <section class="client-banner" id="billing"><div><p class="client-kicker">Need something new?</p><h2>Start another project<br><span>from this workspace.</span></h2></div><button class="client-secondary">Request a project <span>&#8599;</span></button></section>
+      </div>
+    </main>
+  </div>
+  <div class="client-auth" id="clientAuth"><div class="client-auth-card"><img src="/assets/kbs-logo.png" alt="KeniBuildStuff"><p class="client-kicker" id="authKicker">SECURE CLIENT ACCESS</p><h2 id="authTitle">Open your workspace.</h2><p id="authCopy">Sign in to view projects, files, approvals, and updates.</p><form id="clientLogin"><div id="registerNameField" hidden><input name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="120"></div><input name="email" type="email" autocomplete="email" placeholder="Client email" required><div class="password-field"><input id="clientPassword" name="password" type="password" autocomplete="current-password" placeholder="Password" minlength="5" required><button class="password-toggle" id="clientPasswordToggle" type="button" aria-label="Show password" aria-pressed="false">Show</button></div><button class="client-primary" id="authSubmit" type="submit">Sign in <span>&#8599;</span></button><small id="clientLoginError"></small></form><button class="auth-switch" id="authSwitch" type="button">Create a client account</button></div></div>
+  <div class="client-modal" id="requestModal"><div class="client-auth-card"><button class="client-modal-close" id="closeRequest" type="button">&#10005;</button><p class="client-kicker">NEW REQUEST</p><h2>Start another project.</h2><form id="requestForm"><input name="title" placeholder="Project title" required><textarea name="brief" placeholder="What would you like to build?" required></textarea><button class="client-primary" type="submit">Submit request <span>&#8599;</span></button><small id="requestError"></small></form></div></div>
+  <script src="/client-api.js?v=20260720-5"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+const fs = require('fs');
+const path = require('path');
+const {DatabaseSync} = require('node:sqlite');
+const mysqlDb = require('./database');
+
+const root = __dirname;
+for (const line of (fs.existsSync(path.join(root,'.env')) ? fs.readFileSync(path.join(root,'.env'),'utf8') : '').split(/\r?\n/)) { const match=line.match(/^([A-Z_][A-Z0-9_]*)=(.*)$/); if(match&&!process.env[match[1]])process.env[match[1]]=match[2].replace(/^['"]|['"]$/g,''); }
+
+function tableExists(sqlite,name){ return Boolean(sqlite.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?").get(name)); }
+function rows(sqlite,name){ return tableExists(sqlite,name) ? sqlite.prepare(`SELECT * FROM ${name}`).all() : []; }
+
+(async()=>{ const sqlite=new DatabaseSync(path.join(root,'kt.sqlite3')); await mysqlDb.initDatabase(); const state=sqlite.prepare('SELECT payload,updated_at FROM kt_state WHERE id=1').get(); if(state) await mysqlDb.run('INSERT INTO kt_state(user_id,payload,updated_at) VALUES (?,?,?) ON DUPLICATE KEY UPDATE payload=VALUES(payload),updated_at=VALUES(updated_at)',['local',state.payload,state.updated_at]); for(const row of rows(sqlite,'accounts')) await mysqlDb.run('INSERT IGNORE INTO accounts(id,email,password_hash,created_at) VALUES (?,?,?,?)',[row.id,row.email,row.password_hash,row.created_at]); for(const row of rows(sqlite,'user_state')) await mysqlDb.run('INSERT IGNORE INTO user_state(user_id,payload,updated_at) VALUES (?,?,?)',[row.user_id,row.payload,row.updated_at]); for(const row of rows(sqlite,'state_backups')) await mysqlDb.run('INSERT IGNORE INTO state_backups(id,user_id,payload,created_at) VALUES (?,?,?,?)',[row.id,row.user_id,row.payload,row.created_at]); for(const row of rows(sqlite,'sessions')) await mysqlDb.run('INSERT IGNORE INTO sessions(token,user_id,expires_at) VALUES (?,?,?)',[row.token,row.user_id,row.expires_at]); for(const row of rows(sqlite,'push_subscriptions')) await mysqlDb.run('INSERT IGNORE INTO push_subscriptions(endpoint,subscription,created_at,updated_at,user_id) VALUES (?,?,?,?,?)',[row.endpoint,row.subscription,row.created_at,row.updated_at,row.user_id||'local']); for(const row of rows(sqlite,'reminder_deliveries')) await mysqlDb.run('INSERT IGNORE INTO reminder_deliveries(endpoint,delivery_day,sent_at) VALUES (?,?,?)',[row.endpoint,row.delivery_day,row.sent_at]); console.log('KT SQLite state migrated to MySQL.'); await mysqlDb.close(); })().catch(error=>{ console.error(error.message); process.exitCode=1; });
