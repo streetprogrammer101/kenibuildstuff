@@ -1,3 +1,0 @@
-.tutorial-card{position:relative;z-index:270;max-height:calc(100dvh - 40px);overflow:auto}
-.tutorial-focus{z-index:260!important}
-@media(max-width:600px){.tutorial-overlay{place-items:end center;padding:14px}.tutorial-card{width:min(470px,100%);padding:22px 18px}.tutorial-copy{min-height:0;max-height:30vh;overflow:auto}.tutorial-actions{margin-top:14px}}

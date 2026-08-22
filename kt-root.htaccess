@@ -1,8 +1,0 @@
-DirectoryIndex laravel/public/index.php
-
-RewriteEngine On
-RewriteCond %{REQUEST_URI} !^/laravel/
-RewriteCond %{DOCUMENT_ROOT}/laravel/public/$1 -f
-RewriteRule ^(.+)$ laravel/public/$1 [L]
-RewriteCond %{REQUEST_URI} !^/laravel/
-RewriteRule ^ laravel/public/index.php [L]
